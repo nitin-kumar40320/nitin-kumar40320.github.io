@@ -62,7 +62,7 @@ function renderHome() {
   paragraphs(bio, content.introduction);
   paragraphs(bio, content.about);
   const researchInterests = element("div", "interest-tags");
-  for (const interest of ["Deep learning", "Generative models", "AI for healthcare"]) researchInterests.append(element("span", "", interest));
+  for (const interest of ["Deep learning", "Multimodal AI", "AI applications", "AI evaluations"]) researchInterests.append(element("span", "", interest));
   bio.append(researchInterests);
   const education = element("aside", "education");
   education.setAttribute("aria-label", "Education");
@@ -70,7 +70,7 @@ function renderHome() {
   hero.append(photoColumn, bio, education);
   page.append(hero);
 
-  const current = section("Current projects & collaborations", "What I’m working on");
+  const current = section("Ongoing projects & collaborations", "What I’m currently working on");
   const cards = element("div", "research-grid");
   content.currentProjects.forEach((project, index) => {
     const card = element("article", "research-card");

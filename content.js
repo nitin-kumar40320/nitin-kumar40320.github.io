@@ -3,8 +3,8 @@
 window.siteContent = {
   name: "Nitin Kumar",
   tagline: "Research & a little beyond",
-  introduction: "I am a Computer Science undergraduate at IIT Ropar and a research intern at Microsoft Research India. I am interested in deep learning, generative models, and building AI that is useful in the real world.",
-  about: "My research spans molecular generation, medical imaging, graph learning, and understanding frontier models. This is a place for my work, the things I make, and a few things outside research.",
+  introduction: "I am a final year Computer Science undergraduate at IIT Ropar and currently a research intern at Microsoft Research India (ReFoRM Team). I am interested in deep learning, Multimodal AI, their applications in varied domains and their evaluation.",
+  about: "My research till now spans AI for Healthcare, molecular generation, graph learning, and evaluating frontier models for psychological constructs and general performance benchmarking. This is a place for my work, the things I make, and several things outside research which I am passionate about, in short, this is my life other than personal affairs.",
   email: "nitin.kumar.40320@gmail.com",
   // Paste your public Google Drive viewing link here. Leave empty to hide View CV.
   cvUrl: "",
@@ -18,32 +18,33 @@ window.siteContent = {
     institution: "IIT Ropar",
     degree: "B.Tech. in Computer Science & Engineering",
     dates: "August 2023 – May 2027",
-    detail: "GPA: 8.88 / 10"
+    detail: "GPA: 8.88 / 10 (By end of 6th semester)"
   },
   currentProjects: [
-    { title: "Evaluating and understanding AI", context: "Microsoft Research India", description: "Working with the data augmentation and evaluations team to build a pipeline for evaluating internal models." },
-    { title: "Learning from blood test data", context: "With Dr Sukrit Gupta · In collaboration with PGI", description: "Studying weakly supervised complete blood count (CBC) data for hematological malignancy analysis, with a focus on machine-independent representations and continual learning. Dataset paper submitted to ICLR 2027." },
-    { title: "Scalable graph learning", context: "With Dr Manish Kumar · IIT Ropar", description: "Exploring deep learning for graph summarization and scalable graph generation, including dynamic graphs, variational graph autoencoders, GANs, and diffusion models. Preparing work for VLDB 2027." }
+    { title: "Evaluating Retrieval models", context: "Microsoft Research India", description: "Working with the data augmentation and evaluations team to build a benchmark for evaluating internal architectures of retrieval models." },
+    { title: "Usage of CBC blood test data for early Malignancy detection", context: "With Dr Sukrit Gupta · In collaboration with PGI Chandigarh", description: "Studying weakly supervised complete blood count (CBC) data for hematological malignancy analysis, with a focus on machine independent multicenter continual learning frameworks. Dataset and prominent model evaluations to be released soon." },
+    { title: "AI for graph summarization", context: "With Dr Manish Kumar · IIT Ropar", description: "Exploring deep learning for graph summarization in static and dynamic graph settings. Demo paper submitted to ICDE 2027" }
   ],
   experience: [
-    { title: "Microsoft Research India", role: "Research Intern", dates: "Nov 2026 – Present", description: "Data augmentation and evaluation pipelines for internal models." },
-    { title: "Monash University", role: "Research Intern · Dr Abhinav Dhall", dates: "Jul – Oct 2026", description: "Studied deepfakes in medical imaging and the consistency of generated scans and radiology reports. Paper submitted to an ICASSP 2027 special session.", links: [{ label: "Special session", url: "https://sites.google.com/view/partially-edited-media" }] },
-    { title: "CNAI Lab, Ben-Gurion University of the Negev", role: "Research Intern · Dr Rami Puzis", dates: "Apr – Jul 2026", description: "Investigated latent psychological constructs in frontier models using adapted questionnaires with image and text stimuli, focusing on state–trait anxiety. Preparing work for ACL 2027." },
-    { title: "IIT Delhi", role: "Research Intern · Dr Sandeep Kumar", dates: "May 2025 – Jan 2026", description: "Built diffusion language models for biochemical compound generation, incorporating graph neural networks and ontological information. Resulting work accepted at ACL 2026." }
+    { title: "Microsoft Research India", role: "Research Sciences Intern", dates: "Nov 2026 – Present", description: "Data augmentation and evaluation benchmarks for internal models." },
+    { title: "CNAI Lab, Ben-Gurion University of the Negev", role: "Research Intern · Dr Rami Puzis", dates: "Apr 2026 – Present", description: "Investigating latent psychological constructs in frontier models using adapted questionnaires with image and text stimuli, focusing on state–trait anxiety. Preparing work for ACL 2027." },
+    { title: "Monash University", role: "Research Intern · Dr Abhinav Dhall", dates: "Jul – Oct 2026", description: "Studied deepfakes in medical imaging and the consistency of generated scans and radiology reports. Paper preprint available on arXiv." },
+    { title: "IIT Delhi", role: "Research Intern · Dr Sandeep Kumar", dates: "May 2025 – June 2025", description: "Built bi-directional diffusion language model framework for biochemical compound generation and captioning tasks. Resulting work accepted at ACL 2026." }
   ],
   publications: [
+    { title: "Does the Skeleton-Recall Loss Really Work?", authors: "Nitin Ku mar, Devansh Arora, Anubhav Kataria, Nishant Rana, Deepander Singh Rathore, Sukrit Gupta, Abhinav Dhall", venue: "Arxiv 2026", status: "Preprint", url: "https://doi.org/10.48550/arXiv.2508.11374", description: "Evaluating multimodal Chest X-Ray deepfake generation methods along various dimensions- image-report coherence, pathology label fidelity, image distributional fidelity, and report quality." },
     { title: "BiMol-Diff: A Unified Diffusion Framework for Molecular Generation and Captioning", authors: "Aditya Hemant Shahane, Anuj Kumar Sirohi, Nitin Kumar, Devansh Arora, Prathosh AP, Sandeep Kumar", venue: "ACL 2026", status: "Accepted", url: "https://doi.org/10.18653/v1/2026.acl-long.1059", description: "A unified diffusion framework connecting molecular generation and captioning." },
-    { title: "Does the Skeleton-Recall Loss Really Work?", authors: "Nitin Kumar, Devansh Arora, Sukrit Gupta", venue: "2025", status: "Preprint", url: "https://doi.org/10.48550/arXiv.2508.11374", description: "Investigating the balance between false positives and false negatives in image segmentation, with a focus on medical imaging." }
+    { title: "Does the Skeleton-Recall Loss Really Work?", authors: "Nitin Kumar, Devansh Arora, Sukrit Gupta", venue: "Arxiv 2025", status: "Preprint", url: "https://doi.org/10.48550/arXiv.2508.11374", description: "Investigating the balance between false positives and false negatives in image segmentation, with a focus on medical imaging." }
   ],
   teaching: [
     { title: "AI for Healthcare", detail: "Teaching Assistant · IIM Amritsar", dates: "Fall 2026" },
     { title: "Applied ML · BM616", detail: "Teaching Assistant · IIT Ropar", dates: "Spring 2026", url: "https://www.roparai.org/course-applied-ml" }
   ],
-  projects: [
-    { title: "Prodigy", description: "A UI tool for deep-learning-based dynamic graph summarization, with graph metrics and visualizations.", url: "https://github.com/AyushTyagi2/Fully_Dynamic_Graph_Summarization" },
-    { title: "Blue Moon Simulator", description: "An interactive, pipelined RISC-V simulator built with Flutter Web and WebAssembly.", url: "https://github.com/nitin-kumar40320/BlueMoon-Simulator", website: "https://riscv-simulator.vercel.app/" },
-    { title: "Research paper classification", description: "Paper classification and conference recommendations using large language models and retrieval-augmented generation.", url: "https://github.com/nitin-kumar40320/Research-Paper-Classification" }
-  ],
+  // projects: [
+  //   { title: "Prodigy", description: "A UI tool for deep-learning-based dynamic graph summarization, with graph metrics and visualizations.", url: "https://github.com/AyushTyagi2/Fully_Dynamic_Graph_Summarization" },
+  //   { title: "Blue Moon Simulator", description: "An interactive, pipelined RISC-V simulator built with Flutter Web and WebAssembly.", url: "https://github.com/nitin-kumar40320/BlueMoon-Simulator", website: "https://riscv-simulator.vercel.app/" },
+  //   { title: "Research paper classification", description: "Paper classification and conference recommendations using large language models and retrieval-augmented generation.", url: "https://github.com/nitin-kumar40320/Research-Paper-Classification" }
+  // ],
   highlights: [
     "First prize · Hack-o-mania, IIT Ropar Techfest 2024",
     "Second prize · Code the Cosmos, IIT Hyderabad Techfest 2024",
@@ -56,11 +57,11 @@ window.siteContent = {
   //   title: "Sunday pasta", date: "2026-12-06", caption: "A first attempt.",
   //   story: "A longer story goes here.\n\nAnd another paragraph." },
   galleries: [
-    { id: "cooking", label: "Cooking", eyebrow: "Away from the desk", title: "From my kitchen", note: "A little space for things I cook, recipes I try, and what I learn along the way.", empty: "The first kitchen notes are still simmering.", entries: [] },
-    { id: "drawing", label: "Drawing", eyebrow: "On paper", title: "Lines & little ideas", note: "A place for drawings, sketches, and experiments on paper.", empty: "A fresh page, for now. Sketches will find their way here.", entries: [] }
+    { id: "cooking", label: "Cooking", eyebrow: "Flavours of life", title: "From the kitchen", note: "A little space for things I cook, recipes I try, and what I learn along the way.", empty: "The first kitchen notes are still simmering.", entries: [] },
+    { id: "drawing", label: "Drawing", eyebrow: "On paper", title: "Lines & little ideas", note: "A place for drawings, sketches, crafts, and experiments of art.", empty: "A fresh page, for now. Sketches will find their way here.", entries: [] }
   ],
   quoteBank: {
-    label: "Quote bank", title: "Words to return to", note: "A collection of lines, ideas, and passages I want to keep close.",
+    label: "Quote bank", title: "Words to return to", note: "A collection of lines, ideas, and passages I want to keep close. Some in my own words, some borrowed from the net; some to reflect upon and some to remind what is important",
     // Example: { text: "Your own thought or a short attributed quote.", author: "Author", source: "Book or source", date: "2026-12-06" }
     // Image-only entries also work: { image: "assets/images/quotes/my-quote.jpg", alt: "The words in this quote image" }
     entries: []
