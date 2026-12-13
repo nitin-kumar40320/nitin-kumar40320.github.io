@@ -120,15 +120,17 @@ function renderHome() {
   }
   page.append(teaching);
 
-  const projects = section("Other things I’ve built", "Code & experiments");
-  const projectGrid = element("div", "research-grid");
-  for (const item of content.projects) {
-    const card = element("article", "small-project");
-    card.append(element("h3", "", item.title), element("p", "", item.description), linkRow([{ label: "Code ↗", url: item.url }, ...(item.website ? [{ label: "Website ↗", url: item.website }] : [])]));
-    projectGrid.append(card);
+  if (content.projects?.length) {
+    const projects = section("Other things I’ve built", "Code & experiments");
+    const projectGrid = element("div", "research-grid");
+    for (const item of content.projects) {
+      const card = element("article", "small-project");
+      card.append(element("h3", "", item.title), element("p", "", item.description), linkRow([{ label: "Code ↗", url: item.url }, ...(item.website ? [{ label: "Website ↗", url: item.website }] : [])]));
+      projectGrid.append(card);
+    }
+    projects.append(projectGrid);
+    page.append(projects);
   }
-  projects.append(projectGrid);
-  page.append(projects);
 
   const highlights = section("A few other milestones");
   const list = element("ul", "highlights");
