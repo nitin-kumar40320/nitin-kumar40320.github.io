@@ -5,6 +5,13 @@ const main = document.querySelector("main");
 const navigation = document.querySelector("#navigation");
 const viewer = document.querySelector("#photo-viewer");
 let lastPhotoButton;
+const galleryCopyObserver = new ResizeObserver(entries => {
+  for (const { target: copy, contentRect } of entries) {
+    const toggle = copy.parentElement.nextElementSibling;
+    const lineHeight = parseFloat(getComputedStyle(copy).lineHeight);
+    toggle.hidden = contentRect.height <= lineHeight * 3 + 0.5;
+  }
+});
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -188,30 +195,58 @@ function photoButton(entry) {
   return button;
 }
 
-function renderGallery(data, eyebrow) {
+function galleryDescription(text, id) {
+  const description = element("div", "gallery-description");
+  const excerpt = element("div", "gallery-excerpt");
+  excerpt.id = id;
+  const copy = element("p", "", text);
+  excerpt.append(copy);
+  const toggle = element("button", "gallery-copy-toggle", "...");
+  toggle.type = "button";
+  toggle.hidden = true;
+  toggle.setAttribute("aria-controls", id);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Expand description");
+  toggle.addEventListener("click", () => {
+    const expanded = excerpt.classList.toggle("is-expanded");
+    toggle.textContent = expanded ? "Show less" : "...";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.setAttribute("aria-label", expanded ? "Collapse description" : "Expand description");
+  });
+  description.append(excerpt, toggle);
+  galleryCopyObserver.observe(copy);
+  return description;
+}
+
+function renderGallery(data, { eyebrow = data.eyebrow, compact = false } = {}) {
   const page = element("div", "personal-page");
-  page.append(pageIntro(eyebrow || data.eyebrow, data.title, data.note));
+  page.append(pageIntro(eyebrow, data.title, data.note));
   if (!data.entries.length) {
     const empty = element("div", "empty-state");
     empty.append(element("span", "empty-mark", "✳"), element("p", "", data.empty || "There’s more to this story. Coming soon."));
     page.append(empty);
     return page;
   }
-  const grid = element("div", "gallery-grid");
-  for (const entry of data.entries) {
+  const grid = element("div", compact ? "gallery-grid compact-grid" : "gallery-grid");
+  for (const [index, entry] of data.entries.entries()) {
     const card = element("article", "gallery-card");
     if (entry.image) card.append(photoButton(entry));
     const caption = element("div", "gallery-caption");
     if (entry.date) caption.append(dateLabel(entry.date));
     if (entry.title) caption.append(element("h2", "", entry.title));
-    paragraphs(caption, entry.caption);
-    if (entry.story) {
-      const details = element("details");
-      details.append(element("summary", "", "Read the story"));
-      const story = element("div", "expanded-story");
-      paragraphs(story, entry.story);
-      details.append(story);
-      caption.append(details);
+    if (compact) {
+      const text = [entry.caption, entry.story].filter(Boolean).join("\n\n") || (!entry.title && entry.alt);
+      if (text) caption.append(galleryDescription(text, `${data.id}-description-${index}`));
+    } else {
+      paragraphs(caption, entry.caption);
+      if (entry.story) {
+        const details = element("details");
+        details.append(element("summary", "", "Read the story"));
+        const story = element("div", "expanded-story");
+        paragraphs(story, entry.story);
+        details.append(story);
+        caption.append(details);
+      }
     }
     if (caption.childNodes.length) card.append(caption);
     grid.append(card);
@@ -224,23 +259,28 @@ function renderQuotes() {
   const data = content.quoteBank;
   const page = element("div", "personal-page");
   page.append(pageIntro("Collected along the way", data.title, data.note));
-  if (!data.entries.length) page.append(element("p", "empty-state", "A quiet shelf, waiting for its first words."));
+  if (!data.entries.length) {
+    page.append(element("p", "empty-state", "A quiet shelf, waiting for its first words."));
+    return page;
+  }
+  const grid = element("div", "gallery-grid compact-grid");
   for (const entry of data.entries) {
-    const figure = element("figure", "quote-card");
+    const figure = element("figure", "gallery-card quote-card");
     if (entry.image) figure.append(photoButton(entry));
     if (entry.text) figure.append(element("blockquote", "", entry.text));
     if (entry.author || entry.source) figure.append(element("figcaption", "", [entry.author, entry.source].filter(Boolean).join(" · ")));
     if (entry.date) figure.append(dateLabel(entry.date));
-    page.append(figure);
+    grid.append(figure);
   }
+  page.append(grid);
   return page;
 }
 
 const routes = [
   { id: "home", label: "Home", render: renderHome },
-  ...content.galleries.map(gallery => ({ id: gallery.id, label: gallery.label, render: () => renderGallery(gallery) })),
+  ...content.galleries.map(gallery => ({ id: gallery.id, label: gallery.label, render: () => renderGallery(gallery, { compact: true }) })),
   { id: "quotes", label: content.quoteBank.label, render: renderQuotes },
-  { id: "story", label: content.story.label, render: () => renderGallery(content.story, "A work in progress") }
+  { id: "story", label: content.story.label, render: () => renderGallery(content.story, { eyebrow: "A work in progress" }) }
 ];
 
 for (const route of routes) navigation.append(link(route.label, `#${route.id}`));
@@ -248,6 +288,7 @@ for (const route of routes) navigation.append(link(route.label, `#${route.id}`))
 function renderRoute(moveFocus = false) {
   if (viewer.open) viewer.close();
   const route = routes.find(item => `#${item.id}` === location.hash) || routes[0];
+  galleryCopyObserver.disconnect();
   main.replaceChildren(route.render());
   for (const anchor of navigation.querySelectorAll("a")) {
     if (anchor.hash === `#${route.id}`) anchor.setAttribute("aria-current", "page");

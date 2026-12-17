@@ -130,8 +130,8 @@ entries: [
     alt: "A bowl of homemade pasta with tomato sauce",
     title: "Sunday pasta",
     date: "2026-12-06",
-    caption: "The short note everyone sees.",
-    story: "A longer story, hidden until Read the story is clicked.\n\nAnother paragraph."
+    caption: "A short note to introduce the photo.",
+    story: "A longer story to read below the thumbnail.\n\nAnother paragraph."
   },
   {
     image: "assets/images/cooking/another-dish.jpg",
@@ -140,7 +140,7 @@ entries: [
 ]
 ```
 
-For drawings, use `assets/images/drawing/your-filename.jpg` in the Drawing gallery. `image` and `alt` are required for an image entry; title, date, caption, and story are optional. Captions stay visible; longer stories expand on request. Click an image to enlarge it, then use Close or Escape. Entries appear in the order you list them.
+For drawings, use `assets/images/drawing/your-filename.jpg` in the Drawing gallery. `image` and `alt` are required for an image entry; title, date, caption, and story are optional. The first three lines of the caption and story appear below the thumbnail; click `...` if there is more to read. If you provide only an image and alt text, the description also appears below the thumbnail. Click an image to enlarge it, then use Close or Escape. Entries appear in the order you list them.
 
 Use JPG, PNG, WebP, or SVG and simple lowercase filenames with hyphens. Aim for under 1 MB per photo. Paths and filenames are case-sensitive on GitHub Pages. Use `YYYY-MM-DD` dates or plain text such as `December 2026`. Use `\n\n` between paragraphs, and `\"` for a quotation mark inside double-quoted text. Text is plain text, not HTML.
 
@@ -164,7 +164,7 @@ entries: [
 ]
 ```
 
-An entry needs `text`, or `image` plus `alt`, or both. Author, source, and date are optional. Images open in the same viewer as the galleries.
+An entry needs `text`, or `image` plus `alt`, or both. Author, source, and date are optional. Quotes appear in a responsive grid, and images open in the same viewer as the galleries.
 
 ### Storybook: panels, illustrated pages, or prose
 
