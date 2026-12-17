@@ -272,7 +272,7 @@ viewer.addEventListener("close", () => {
 });
 window.addEventListener("hashchange", () => renderRoute(true));
 document.querySelector("#footer-name").textContent = content.name;
-if (/^https?:\/\//i.test(content.cvUrl)) {
+if (/^(?:https?:\/\/|assets\/\S)/i.test(content.cvUrl)) {
   const cvLink = document.querySelector("#cv-link");
   cvLink.href = content.cvUrl;
   cvLink.hidden = false;

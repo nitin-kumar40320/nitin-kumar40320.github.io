@@ -14,6 +14,7 @@ personal_website/
   .gitignore               Excludes local-only files when using Git
   README.md                This guide
   assets/
+    Nitin_Kumar_cv.pdf      PDF opened by the View CV button
     phoenix.svg / .png     Bird artwork
     favicon.svg / .png     Bird with nk on the right
     images/
@@ -91,19 +92,17 @@ git push
 
 Pages republishes automatically after the push. You can also edit `content.js` using GitHub's pencil button and **Commit changes**, and upload new images directly into the right image directory. If you also work locally, run `git pull --ff-only` before making local edits after an online change. If a favicon or image looks old after publishing, try a hard refresh or reopen the tab.
 
-**Privacy:** everything committed to a public repository, including images and any publicly shared CV link, is public. Do not add private drafts, credentials, or personal documents you do not want online. You may keep local-only drafts in `_local/`; `.gitignore` excludes that folder from Git uploads. A file already committed is not made private just by adding it to `.gitignore`.
+**Privacy:** everything committed to a public repository, including images and the CV PDF, is public. Do not add private drafts, credentials, or personal documents you do not want online. You may keep local-only drafts in `_local/`; `.gitignore` excludes that folder from Git uploads. A file already committed is not made private just by adding it to `.gitignore`.
 
-## Add your Google Drive CV link
+## Update your CV
 
-Upload the PDF to Google Drive. In Drive, choose **Share → General access → Anyone with the link → Viewer**, then **Copy link**. Test it in a private/incognito window so visitors will not need your login.
-
-Near the top of `content.js`, replace the empty value:
+Replace `assets/Nitin_Kumar_cv.pdf` with the new PDF. If you change the filename, update `cvUrl` near the top of `content.js` to match, including capitalization:
 
 ```js
-cvUrl: "https://drive.google.com/file/d/YOUR-FILE-ID/view?usp=sharing",
+cvUrl: "assets/Nitin_Kumar_cv.pdf",
 ```
 
-Use the normal **viewing** link, not an editing or forced-download link. **View CV** then appears in the header and opens the shared document in a new tab. Until you add an HTTPS/HTTP URL, the button stays hidden rather than pointing to a missing file. You do not need a PDF in this repository. Updating the Drive document does not automatically update the research text on the homepage.
+**View CV** opens the PDF in a new tab. You can also use a public HTTPS/HTTP viewing link, or set `cvUrl` to an empty string to hide the button. Updating the PDF does not automatically change the homepage text.
 
 ## Everyday edits
 
@@ -122,7 +121,7 @@ Most changes happen in **`content.js`**. Change text inside quotes, keeping comm
 
 ### Cooking and drawing: add a photo
 
-Put the photo into the matching directory, then add an entry in the matching gallery. For example, replace Cooking's `entries: []` with:
+Put the photo into the matching directory, then add an entry in the matching gallery's `entries` list. For example:
 
 ```js
 entries: [
